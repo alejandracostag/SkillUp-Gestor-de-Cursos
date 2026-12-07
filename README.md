@@ -168,17 +168,6 @@ python client/client.py
 
 El cliente permite realizar peticiones HTTP asíncronas a la API REST para probar las operaciones de gestión de cursos.
 
-## Posibles mejoras
-
-- Proteger los endpoints de la API REST mediante autenticación con tokens JWT.
-- Gestionar las credenciales de MySQL mediante variables de entorno.
-- Incorporar protección CSRF en los formularios.
-- Añadir pruebas automatizadas mediante pytest.
-- Implementar paginación en el catálogo de cursos.
-- Dockerizar la aplicación y la base de datos mediante Docker Compose.
-- Incorporar un sistema de inscripción en cursos y seguimiento del progreso de aprendizaje.
-- Añadir valoraciones y recomendaciones personalizadas de cursos.
-
 ## Imágenes
 
 Las imágenes y fotografías utilizadas en la plataforma tienen fines exclusivamente docentes. Sus derechos pertenecen a sus respectivos propietarios.
