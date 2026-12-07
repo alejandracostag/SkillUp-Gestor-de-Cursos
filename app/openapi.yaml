@@ -1,0 +1,266 @@
+openapi: 3.0.3
+info:
+  title: SkillUp API
+  description: API RESTful para la gestión de cursos en SkillUp.
+  version: 1.0.0
+
+servers:
+  - url: http://127.0.0.1:5000/api/v1
+    description: Servidor local
+
+components:
+  schemas:
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        username:
+          type: string
+          example: "alejandra"
+        email:
+          type: string
+          example: "alejandra@upm.es"
+        role:
+          type: string
+          example: "user"
+
+    BookRecommendation:
+      type: object
+      properties:
+        title:
+          type: string
+          example: "Fluent Python"
+        author_name:
+          type: string
+          nullable: true
+          example: "Luciano Ramalho"
+        first_publish_year:
+          type: integer
+          nullable: true
+          example: 2015
+        edition_count:
+          type: integer
+          nullable: true
+          example: 3
+        cover_id:
+          type: integer
+          nullable: true
+          example: 123456
+        openlibrary_key:
+          type: string
+          nullable: true
+          example: "/works/OL12345W"
+
+    CursoResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        nombre:
+          type: string
+          example: "Python desde cero"
+        categoria:
+          type: string
+          example: "Tecnología"
+        nivel:
+          type: string
+          example: "Basico"
+        duracion:
+          type: integer
+          example: 20
+        precio:
+          type: integer
+          example: 35
+        certificado:
+          type: boolean
+          example: true
+        imagen:
+          type: string
+          nullable: true
+          example: "python.webp"
+        user_id:
+          type: string
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        user:
+          $ref: "#/components/schemas/UserResponse"
+        recommended_books:
+          type: array
+          nullable: true
+          items:
+            $ref: "#/components/schemas/BookRecommendation"
+
+    NewCurso:
+      type: object
+      required:
+        - nombre
+        - categoria
+        - nivel
+        - duracion
+        - precio
+        - user_id
+      properties:
+        nombre:
+          type: string
+          example: "Curso API Flask"
+        categoria:
+          type: string
+          example: "Tecnología"
+        nivel:
+          type: string
+          example: "Basico"
+        duracion:
+          type: integer
+          example: 18
+        precio:
+          type: integer
+          example: 25
+        certificado:
+          type: boolean
+          example: true
+        user_id:
+          type: string
+          example: "550e8400-e29b-41d4-a716-446655440000"
+
+    EditCurso:
+      type: object
+      properties:
+        nombre:
+          type: string
+          example: "Curso API Flask Avanzado"
+        categoria:
+          type: string
+          example: "Tecnología"
+        nivel:
+          type: string
+          example: "Intermedio"
+        duracion:
+          type: integer
+          example: 24
+        precio:
+          type: integer
+          example: 40
+        certificado:
+          type: boolean
+          example: true
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "ValidationError"
+
+paths:
+  /cursos:
+    get:
+      summary: Obtener todos los cursos
+      tags: [Cursos]
+      responses:
+        "200":
+          description: Lista de cursos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CursoResponse"
+
+    post:
+      summary: Crear un nuevo curso
+      tags: [Cursos]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewCurso"
+      responses:
+        "201":
+          description: Curso creado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CursoResponse"
+        "400":
+          description: Error de validación
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /cursos/{curso_id}:
+    get:
+      summary: Obtener un curso por ID enriquecido con libros recomendados
+      tags: [Cursos]
+      parameters:
+        - in: path
+          name: curso_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Curso encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CursoResponse"
+        "404":
+          description: Curso no encontrado
+
+    put:
+      summary: Actualizar un curso
+      tags: [Cursos]
+      parameters:
+        - in: path
+          name: curso_id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EditCurso"
+      responses:
+        "200":
+          description: Curso actualizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CursoResponse"
+        "400":
+          description: Error de validación
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Curso no encontrado
+
+    delete:
+      summary: Eliminar un curso
+      tags: [Cursos]
+      parameters:
+        - in: path
+          name: curso_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Curso borrado correctamente
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Curso eliminado correctamente"
+        "404":
+          description: Curso no encontrado

@@ -1,0 +1,88 @@
+{% extends 'layout.html' %}
+
+{% block title %}Detalles del Curso{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/cursos.css"></link>
+{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1 class="page-title">Detalles del Curso</h1>
+  <h2>Información completa del curso seleccionado</h2>
+</header>
+
+<div class="new-page">
+  <section class="new-card">
+
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px;">
+      <div>
+        <h3 style="margin:0;">{{ curso.nombre }}</h3>
+        <p class="help" style="margin:8px 0 0;">
+          ID: <b>{{ curso.id }}</b>
+        </p>
+      </div>
+
+      {% if curso.certificado %}
+        <span style="padding:8px 12px; border-radius:999px; border:1px solid rgba(0,0,0,.12); font-weight:700;">
+          Incluye certificado
+        </span>
+      {% else %}
+        <span style="padding:8px 12px; border-radius:999px; border:1px solid rgba(0,0,0,.12); opacity:.75;">
+          Sin certificado
+        </span>
+      {% endif %}
+    </div>
+
+    <hr style="border:none; border-top:1px solid rgba(0,0,0,.08); margin:18px 0;">
+
+    <div class="curso-show-layout">
+
+  <div>
+    <div class="curso-info-grid">
+      <div>
+        <p class="curso-label">Categoría</p>
+        <p class="curso-value">{{ curso.categoria }}</p>
+      </div>
+
+      <div>
+        <p class="curso-label">Nivel</p>
+        <p class="curso-value">{{ curso.nivel }}</p>
+      </div>
+
+      <div>
+        <p class="curso-label">Duración</p>
+        <p class="curso-value">{{ curso.duracion }} horas</p>
+      </div>
+
+      <div>
+        <p class="curso-label">Precio</p>
+        <p class="curso-value">{{ curso.precio }} €</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="curso-media">
+	{% if curso.imagen %}
+		<img src="{{ url_for('download', filename=curso.imagen) }}" alt="Imagen del curso" class="curso-img-small">
+	{% else %}
+		<div class="curso-img-placeholder">Sin imagen</div>
+	{% endif %}
+  </div>
+
+</div>
+
+    <div class="new-actions" style="margin-top:22px;">
+      	<a class="btn-secondary" href="/cursos">Volver</a>
+      	<a class="btn-primary" href="/cursos/{{ curso.id }}/edit">Editar</a>
+
+		<form action="{{ url_for('cursos.delete', curso_id=curso.id) }}" method="post" style="display:inline;"
+			onsubmit="return confirm('¿Seguro que quieres borrar este curso?');">
+			<input type="hidden" name="_method" value="DELETE">
+			<button class="btn-delete" type="submit">Borrar</button>
+		</form>
+    </div>
+
+  </section>
+</div>
+{% endblock %}s

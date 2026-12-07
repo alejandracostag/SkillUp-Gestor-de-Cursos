@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{% block title %}Lista de Cursos{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/cursos.css"></link>
+{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1 class="page-title">Listado de Usuarios</h1>
+  <h2>Visualiza, crea y edita usuarios del sistema</h2>
+</header>
+
+<a class="btn-new" href="/usuarios/new">Nuevo Usuario</a>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Username</th>
+    <th>Email</th>
+    <th>Acciones</th>
+  </tr>
+
+  {% for u in usuarios %}
+	<tr>
+		<td class="num">{{ u.id }}</td>
+		<td class="maincell">
+			<span class="title">{{ u.username }}</span>
+		</td>
+		<td>{{ u.email }}</td>  
+		<td>
+			<a class="btn-ver" href="/usuarios/{{ u.id }}">Ver</a>
+			<a class="btn-update" href="/usuarios/{{ u.id }}/edit">Editar</a>
+			<form action="{{ url_for('usuarios.usuarios_delete', user_id=u.id) }}" 
+				method="post" 
+				style="display:inline;"
+				onsubmit="return confirm('¿Seguro que quieres borrar este usuario?');">
+				<button class="btn-delete" type="submit">Borrar</button>
+			</form>
+		</td>            
+	</tr>
+  {% endfor %}
+</table>
+{% endblock %}

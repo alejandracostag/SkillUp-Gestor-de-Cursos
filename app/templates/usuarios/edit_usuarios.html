@@ -1,0 +1,52 @@
+{% extends 'layout.html' %}
+
+{% block title %}Editar Usuario{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/cursos.css"></link>
+{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1 class="page-title">Editar Usuario</h1>
+  <h2>Modifica los datos del usuario y guarda los cambios</h2>
+</header>
+
+<div class="new-page">
+  <section class="new-card">
+
+    <form class="new-form" action="{{ url_for('usuarios.usuarios_update', user_id=usuario.id) }}" method="post">
+
+      <div class="new-grid">
+
+        <div class="field">
+          <label for="username">Username <span class="req">*</span></label>
+          <input type="text" id="username" name="username" value="{{ usuario.username }}" required>
+          <small class="hint">Edita el nombre de usuario si es necesario.</small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" value="{{ usuario.email }}" required>
+          <small class="hint">Asegúrate de que el correo sea válido.</small>
+        </div>
+
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Deja en blanco para no cambiarla">
+          <small class="hint">Si no quieres cambiar la contraseña, déjalo vacío.</small>
+        </div>
+
+      </div>
+
+      <div class="new-actions">
+        <a class="btn-secondary" href="{{ url_for('usuarios.usuarios_list') }}">Cancelar</a>
+        <button class="btn-primary" type="submit">Guardar cambios</button>
+      </div>
+
+      <p class="new-note">Los campos marcados con <span class="req">*</span> son obligatorios.</p>
+    </form>
+
+  </section>
+</div>
+{% endblock %}

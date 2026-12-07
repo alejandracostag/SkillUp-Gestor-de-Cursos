@@ -1,0 +1,226 @@
+@font-face {
+    font-family: 'Playfair_Display';
+    src: url('/public/fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* ---------- VARIABLES ---------- */
+:root {
+    --color-principal: #1F2A44;
+    --color-secundario: #D16D8A;
+    --color-fondo: #F6F8FC;
+    --color-texto: #1E293B;
+    --color-blanco: #ffffff;
+    --color-exito: #4C6A92;
+    --color-update: #6C8BD8;
+    --color-delete: #D63A7C;
+    --border: #E2E8F0;
+    --muted: #64748B;
+    --dark-bg: #0F172A;
+}
+
+/* ---------- BODY ---------- */
+body {
+    margin: 0;
+    font-family: 'Playfair_Display';
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+/* ---------- NAV ---------- */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background-color: var(--color-principal);
+    padding: 0 20px;
+    height: 60px;
+	position: sticky;
+	top: 0;
+	z-index: 10;          
+}
+
+nav a {
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    opacity: 0.8;
+}
+
+/* LOGO */
+.nav-logo {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.img-logo {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+/* ---------- CABECERA DE LAS PAGINAS ---------- */
+.page-header {
+    text-align: center;
+    padding: 70px 20px 50px;
+    position: relative;
+}
+
+h1 {
+    text-align: center;
+}
+
+.page-title {
+    font-size: 4.5rem;   
+    margin: 0;          
+    color: var(--color-delete);
+    letter-spacing: 4px;
+}
+
+.page-header h2 {
+	text-align: center;
+    margin-top: 20px;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--color-principal);
+    opacity: 0.9;
+}
+
+/* Línea de debajo */
+.page-header h2::after{
+	content: "";
+    display: block;
+    width: 140px;
+    height: 4px;
+    background: var(--color-exito);
+    margin: 20px auto 0;
+    border-radius: 999px;
+}
+
+/* Decoración */
+.page-header::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: var(--color-secundario);
+    opacity: 0.15;
+    border-radius: 50%;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    margin-top: 50px;
+    background-color: var(--color-fondo);
+    color: #bea7b5;
+    text-align: center;
+    padding: 15px;
+}
+
+.autor {
+    color: var(--color-delete);
+    font-weight: 600;
+}
+
+a { text-decoration: none; }
+button { font-family: inherit; }
+
+
+
+
+/* --------- NOTIFICACIONES --------------*/
+
+.flash-container{
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 380px;  
+}
+
+/* Cada notificación */
+.flash{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;  
+  border-radius: 14px;
+  font-size: 15px;     
+  box-shadow: 0 10px 28px rgba(0,0,0,.18);
+  animation: slide-in .50s ease-out;
+}
+
+/* Animación lateral */
+@keyframes slide-in{
+  from {
+    transform: translateX(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.flash-text{
+  flex: 1;
+}
+
+/* Botón cerrar */
+.flash-close{
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;   
+  opacity: .7;
+}
+
+.flash-close:hover{
+  opacity: 1;
+}
+
+/* SUCCESS */
+.flash-success{
+  background: #e8f9ef;
+  color: #17663a;
+}
+
+/* ERROR */
+.flash-error{
+  background: #fdecec;
+  color: #7a1c1c;
+}
+
+/* señal de bienvenida */
+.welcome-banner{
+    width: 100%;
+    background: var(--color-secundario);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-weight: 600;
+}
+
+/* Links de autenticación */
+.nav-auth{
+    color: var(--color-delete);
+    font-weight: 700;
+}
+
+.nav-auth:hover{
+    color: #d56b97;
+    opacity: 0.8;
+}

@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block title %}403 - Acceso Denegado{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/cursos.css">
+{% endblock %}
+
+{% block content %}
+
+<main class="new-page">
+
+  <header class="page-header">
+    <h1 class="page-title">403</h1>
+    <h2>No tienes permisos para acceder a esta página</h2>
+  </header>
+
+  <section class="new-card">
+
+    <p class="new-note">
+      Esta página está protegida y tu usuario no tiene permisos para verla.
+      Si crees que esto es un error, inicia sesión con otra cuenta o contacta con el administrador.
+    </p>
+
+    <div class="new-actions">
+      <a class="btn-secondary" href="{{ url_for('home') }}">Volver al inicio</a>
+      <a class="btn-primary" href="{{ url_for('auth.login_view') }}">Iniciar sesión</a>
+    </div>
+
+  </section>
+
+</main>
+
+{% endblock %}

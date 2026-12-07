@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block title %}Error 500{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/cursos.css"></link>
+{% endblock %}
+
+{% block content %}
+<div class="new-page error-center">
+
+  <section class="new-card" style="text-align:center; max-width:600px;">
+
+    <h1 style="font-size:72px; margin:0;">500</h1>
+    <h2>Error interno del servidor</h2>
+
+    <p class="new-note" style="margin-top:10px;">
+      Algo ha fallado en el servidor. Inténtalo de nuevo más tarde.
+    </p>
+
+    <div class="new-actions" style="margin-top:24px; justify-content:center;">
+      <a class="btn-secondary" href="/">Inicio</a>
+      <a class="btn-update" href="/cursos/">Cursos</a>
+      <a class="btn-ver" href="/usuarios/">Usuarios</a>
+    </div>
+
+  </section>
+
+</div>
+{% endblock %}

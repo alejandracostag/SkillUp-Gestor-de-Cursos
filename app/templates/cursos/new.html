@@ -1,0 +1,98 @@
+{% extends 'layout.html' %}
+{% block title %}Crear Curso{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/cursos.css"></link>
+{% endblock %}
+
+{% block content %}
+
+<main class="new-page">
+
+  <header class="page-header">
+    <h1 class="page-title">Crear Curso</h1>
+    <h2>Completa la información para añadir un nuevo curso</h2>
+  </header>
+
+  <section class="new-card">
+    <form class="new-form" action="{{ url_for('cursos.create') }}" method="post" enctype="multipart/form-data">
+
+      <div class="new-grid">
+
+        <div class="field">
+          <label for="nombre">Nombre del curso <span class="req">*</span></label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej: Python para Principiantes" required />
+          <small class="hint">Escribe un nombre claro y descriptivo.</small>
+        </div>
+
+        <div class="field">
+          <label for="categoria">Categoría <span class="req">*</span></label>
+
+          <select id="categoria" name="categoria" required>
+            <option value="" disabled selected>Selecciona una categoría</option>
+            {% for c in categorias %}
+              <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+          </select>
+
+          <small class="hint">Se mostrará en la sección correspondiente del catálogo.</small>
+        </div>
+
+        <div class="field">
+          <label for="precio">Precio (€) <span class="req">*</span></label>
+          <input type="number" id="precio" name="precio" min="0" step="1" placeholder="Ej: 40" required />
+          <small class="hint">Puedes poner 0 si el curso es gratuito.</small>
+        </div>
+
+        <div class="field">
+          <label for="nivel">Nivel <span class="req">*</span></label>
+
+          <select id="nivel" name="nivel" required>
+            <option value="" disabled selected>Selecciona un nivel</option>
+            {% for n in niveles %}
+              <option value="{{ n }}">{{ n }}</option>
+            {% endfor %}
+          </select>
+
+          <small class="hint">Ayuda a los alumnos a elegir mejor.</small>
+        </div>
+
+        <div class="field">
+          <label for="duracion">Duración (horas) <span class="req">*</span></label>
+          <input type="number" id="duracion" name="duracion" min="1" placeholder="Ej: 20" required />
+          <small class="hint">Total aproximado de horas del curso.</small>
+        </div>
+
+        <div class="field">
+          <label>¿Incluye certificado? <span class="req">*</span></label>
+          <div class="radio-row">
+            <label class="radio-pill">
+              <input type="radio" name="certificado" value="Sí" required />Sí
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="certificado" value="No" required />No
+            </label>
+          </div>
+          <small class="hint">Indica si se entrega certificado al finalizar.</small>
+        </div>
+
+		<div class="field">
+			<label for="file">Imagen</label>
+			<input type="file" name="imagen" id="file" accept="image/png,image/jpeg" >
+			<small class="hint">Formatos permitidos: JPG o PNG.</small>
+		</div>
+
+      </div>
+
+      <div class="new-actions">
+        <a class="btn-secondary" href="{{ url_for('cursos.list') }}">Cancelar</a>
+        <button class="btn-primary" type="submit">Crear Curso</button>
+      </div>
+
+      	<p class="new-note">Los campos marcados con <span class="req">*</span> son obligatorios.</p>
+    </form>
+  </section>
+
+</main>
+
+{% endblock %}

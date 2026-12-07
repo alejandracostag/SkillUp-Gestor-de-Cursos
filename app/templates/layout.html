@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}{% endblock %}</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='stylesheets/layout.css') }}">
+  {% block styles %}{% endblock %}
+
+  <link rel="icon" href="{{ url_for('static', filename='graduado.ico') }}">
+</head>
+
+<body>
+
+  <nav>
+    <a href="/" class="nav-logo">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="logo" class="img-logo">
+    </a>
+
+    <a href="/">Inicio</a>
+    <a href="/about">Sobre nosotros</a>
+
+    {% if 'user' in session %}
+      <a href="/profesores/">Profesores</a>
+      <a href="/cursos/">Cursos</a>
+      <a href="/cursos/new">Nuevo curso</a>
+
+      {% if session['user']['role'] == 'admin' %}
+        <a href="/usuarios">Usuarios</a>
+        <a href="/usuarios/new">Crear Usuario</a>
+      {% endif %}
+
+      <a href="/auth/logout">Cerrar Sesión</a>
+
+    {% else %}
+      <a href="/auth/login">Iniciar Sesión</a>
+      <a href="/auth/register">Registro</a>
+    {% endif %}
+  </nav>
+
+  	{% if session.get('user') %}
+		<div class="welcome-banner"> Hola, {{ session['user']['username'] }}</div>
+	{% endif %}
+
+  {% with messages = get_flashed_messages(with_categories=True) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">
+            <span class="flash-text">{{ message }}</span>
+            <button class="flash-close" type="button" aria-label="Cerrar">×</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <script>
+    document.addEventListener("click", (e) => {
+      if (e.target.classList.contains("flash-close")) {
+        e.target.parentElement.remove();
+      }
+    });
+  </script>
+
+  {% block content %}{% endblock %}
+
+  <footer>
+    <p class="autor">Autor: Alejandra Costa</p>
+  </footer>
+
+</body>
+</html>

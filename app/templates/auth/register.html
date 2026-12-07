@@ -1,0 +1,55 @@
+{% extends 'layout.html' %}
+{% block title %}Registro{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/cursos.css">
+{% endblock %}
+
+{% block content %}
+
+<main class="new-page">
+
+  <header class="page-header">
+    <h1 class="page-title">Registro</h1>
+    <h2>Crea tu cuenta en SkillUp</h2>
+  </header>
+
+  <section class="new-card">
+    <form class="new-form" action="{{ url_for('auth.register') }}" method="POST">
+
+      <div class="new-grid">
+
+        <div class="field">
+          <label for="nombre">Nombre <span class="req">*</span></label>
+          <input type="text" id="username" name="username" placeholder="Ej: Alejandra" required>
+          <small class="hint">Este nombre se mostrará en la barra de navegación.</small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="Ej: alejandra@email.com" required>
+          <small class="hint">Lo usarás para iniciar sesión.</small>
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña <span class="req">*</span></label>
+          <input type="password" id="password" name="password" placeholder="Crea una contraseña" required>
+          <small class="hint">Usa una contraseña segura (mínimo 8 caracteres recomendado).</small>
+        </div>
+
+      </div>
+
+      <div class="new-actions">
+        <button class="btn-primary" type="submit">Registrarse</button>
+      </div>
+
+      <p class="new-note">
+        ¿Ya tienes cuenta? <a href="{{ url_for('auth.login_view') }}" class="nav-auth">Inicia sesión</a>
+      </p>
+
+    </form>
+  </section>
+
+</main>
+
+{% endblock %}

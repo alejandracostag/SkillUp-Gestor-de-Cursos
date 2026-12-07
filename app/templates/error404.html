@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block title %}Error 404{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/cursos.css"></link>
+{% endblock %}
+
+{% block content %}
+<div class="new-page" style="min-height:70vh; display:flex; align-items:center; justify-content:center;">
+
+  <section class="new-card" style="text-align:center; max-width:600px;">
+
+    <h1 style="font-size:72px; margin:0;">404</h1>
+    <h2>Página no encontrada</h2>
+
+    <p class="new-note" style="margin-top:10px;">
+      La página que buscas no existe o ha sido movida.
+    </p>
+
+    <div class="new-actions" style="margin-top:24px; justify-content:center;">
+      <a class="btn-delete" href="/">Inicio</a>
+      <a class="btn-secondary" href="/cursos/">Cursos</a>
+      <a class="btn-secondary" href="/usuarios/">Usuarios</a>
+    </div>
+
+  </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends 'layout.html' %}
+{% block title %}Sobre Nosotros{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/home.css"></link>
+{% endblock %}
+
+	{% block content %}
+	<header class="page-header">
+		<h1 class="page-title">Sobre nosotros</h1>
+		<h2>Aprende habilidades reales, a tu ritmo</h2>
+	</header>
+
+	<section class="about-stats">
+		<h2>SkillUp en números</h2>
+
+		<div class="stats-container">
+
+			<div class="stat">
+				<h3>5000+</h3>
+				<p>Estudiantes activos</p>
+			</div>
+
+			<div class="stat">
+				<h3>120+</h3>
+				<p>Cursos disponibles</p>
+			</div>
+
+			<div class="stat">
+				<h3>25</h3>
+				<p>Profesores expertos</p>
+			</div>
+
+			<div class="stat">
+				<h3>98%</h3>
+				<p>Satisfacción del estudiante</p>
+			</div>
+
+		</div>
+	</section>
+
+	<section class="galeria-dos">
+		<img src="{{ url_for('static', filename='img/estudiante.jpg') }}" alt="Estudiante">
+		<img src="{{ url_for('static', filename='img/profesor.jpg') }}" alt="Profesor">
+	</section>
+
+
+
+	<section class="sobre-nosotros-timeline">
+		<h2>Conócenos</h2>
+
+		<div class="timeline">
+
+			<div class="timeline-item">
+				<div class="timeline-content">
+					<h3>¿Quiénes Somos?</h3>
+					<p>En SkillUp creemos que el aprendizaje es la herramienta más poderosa para transformar el futuro.
+					Nuestra plataforma ofrece cursos online diseñados para desarrollar habilidades prácticas
+					y adaptadas al mundo actual</p>
+				</div>
+			</div>
+
+			<div class="timeline-item">
+				<div class="timeline-content">
+					<h3>Nuestra Misión</h3>
+					<p>Proporcionar educación digital accesible, flexible y de calidad para personas
+					que quieren crecer profesional y personalmente</p>
+				</div>
+			</div>
+
+			<div class="timeline-item">
+				<div class="timeline-content">
+					<h3>Nuestra Visión</h3>
+					<p>Ser una referencia en formación online, ayudando a miles de estudiantes
+					a alcanzar sus objetivos</p>
+				</div>
+			</div>
+
+			<div class="timeline-item">
+				<div class="timeline-content">
+					<h3>Nuestros Valores</h3>
+					<ul>
+						<li>Calidad educativa</li>
+						<li>Accesibilidad global</li>
+						<li>Innovación constante</li>
+						<li>Compromiso con el estudiante</li>
+					</ul>
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+	{% endblock %}
+
+

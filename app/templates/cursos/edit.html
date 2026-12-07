@@ -1,0 +1,109 @@
+{% extends 'layout.html' %}
+
+{% block title %}Editar Curso{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/cursos.css"></link>
+{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1 class="page-title">Editar Curso</h1>
+  <h2>Actualiza la información del curso</h2>
+</header>
+
+<div class="new-page">
+  <section class="new-card">
+
+    <form class="new-form" action="{{ url_for('cursos.update', curso_id=curso.id) }}" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="_method" value="PUT">
+
+      <div class="new-grid">
+
+        <div class="field">
+          <label for="nombre">Nombre del curso <span class="req">*</span></label>
+          <input id="nombre" type="text" name="nombre" value="{{ curso.nombre }}" placeholder="Ej: Python para Principiantes" required>
+          <small class="hint">Escribe un nombre claro y descriptivo.</small>
+        </div>
+
+        <div class="field">
+          <label for="categoria">Categoría <span class="req">*</span></label>
+          <select id="categoria" name="categoria" required>
+            <option value="" disabled>Selecciona una categoría</option>
+            {% for c in categorias %}
+              <option value="{{ c }}" {% if c == curso.categoria %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+          <small class="hint">Elige la categoría más adecuada.</small>
+        </div>
+
+        <div class="field">
+          <label for="precio">Precio (€) <span class="req">*</span></label>
+          <input id="precio" type="number" name="precio" value="{{ curso.precio }}" placeholder="Ej: 40" required min="0">
+          <p class="help">Puedes poner 0 si el curso es gratuito.</p>
+        </div>
+
+        <div class="field">
+          <label for="nivel">Nivel <span class="req">*</span></label>
+          <select id="nivel" name="nivel" required>
+            <option value="" disabled>Selecciona un nivel</option>
+            {% for n in niveles %}
+              <option value="{{ n }}" {% if n == curso.nivel %}selected{% endif %}>{{ n }}</option>
+            {% endfor %}
+          </select>
+          <p class="help">Ayuda a los alumnos a elegir mejor.</p>
+        </div>
+
+        <div class="field">
+          <label for="duracion">Duración (h) <span class="req">*</span></label>
+          <input id="duracion" type="number" name="duracion" value="{{ curso.duracion }}" placeholder="Ej: 20" required min="1">
+          <p class="help">Total aproximado de horas del curso.</p>
+        </div>
+
+        <div class="field">
+          <label>¿Incluye certificado? <span class="req">*</span></label>
+
+          <div class="radio-row">
+            <label class="radio-pill">
+              <input type="radio" name="certificado" value="Sí" {% if curso.certificado %}checked{% endif %} required>
+              Sí
+            </label>
+
+            <label class="radio-pill">
+              <input type="radio" name="certificado" value="No" {% if not curso.certificado %}checked{% endif %} required>
+              No
+            </label>
+          </div>
+
+          <p class="help">Indica si se entrega certificado al finalizar.</p>
+        </div>
+
+      </div>
+
+      <div class="new-actions">
+        <a class="btn-secondary" href="{{ url_for('cursos.list') }}">Cancelar</a>
+        <button class="btn-primary" type="submit">Guardar Cambios</button>
+      </div>
+
+      <p class="help" style="text-align:center; margin-top:16px;">
+        Los campos marcados con <span class="req">*</span> son obligatorios.
+      </p>
+
+	  <label for="file">Cambiar imagen</label>
+
+		<input type="file" name="imagen" id="file" accept="image/png,image/jpeg">
+
+		<div class="curso-img-box">
+
+		{% if curso.imagen %}
+			<img class="curso-img-small" src="{{ url_for('download', filename=curso.imagen) }}" alt="Imagen actual">
+		{% else %}
+			<div class="curso-img-placeholder">Sin imagen</div>
+		{% endif %}
+		
+		</div>
+    </form>
+
+  </section>
+</div>
+{% endblock %}

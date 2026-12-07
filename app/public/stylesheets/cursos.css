@@ -1,0 +1,619 @@
+/* ---------- LISTA DE CURSOS-TABLA ---------- */
+table {
+    width: 85%;
+    margin: auto;
+    background-color: var(--color-blanco);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+}
+
+th {
+    background-color: var(--color-update);
+    color: var(--color-blanco);
+}
+
+/* filas de colores */
+tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+.nivel{
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+	opacity: 0.95;
+}
+
+.nivel-basico{
+    background:#E6F4EE;
+  	color:#1F6F50;
+}
+
+.nivel-intermedio{
+    background:#EFE6F8;
+  	color:#5B2E91;
+}
+
+.nivel-avanzado{
+   background:#E6ECFA;
+  	color:#2F4FA3;
+}
+
+/* -------- FILTRO DE LA LISTA DE CURSOS ----------*/
+.filters { 
+	margin: 14px 0; 
+	padding: 14px; 
+}
+
+.filters-row{
+  display:flex;
+  gap:12px;
+  align-items:end;
+  flex-wrap:wrap;
+}
+
+.filters-row .field{
+  margin:0;            
+  min-width: 170px;         
+}
+
+.range-inline{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.range-inline input{
+  width: 95px;
+}
+
+.range-sep{
+  opacity:.45;
+  font-weight:600;
+}
+
+.filters-actions{
+  display:flex;
+  gap:10px;
+  margin-left:auto;
+  align-items:center;
+}
+
+
+/*botones*/
+
+/* Botón nuevo */
+.btn-new {
+    display: inline-block;
+    margin: 20px ;
+    padding: 12px 20px;
+    background-color: var(--color-secundario);
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 10px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.btn-new:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+/* ---------- LISTA DE CURSOS-BOTONES ---------- */
+.btn-update, .btn-delete, .btn-ver {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+	font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.2s;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px 18px;
+	border-radius: 12px;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+button.btn-delete {
+  appearance: none;
+  font-family: inherit;
+}
+
+.btn-update {
+    background-color: #8FA9E6;
+    color: white;
+}
+
+.btn-ver {
+    background-color: #abb8c5;
+    color: white;
+}
+
+.btn-delete {
+    background-color: var(--color-delete);
+    color: white;
+}
+
+.btn-update:hover,
+.btn-delete:hover {
+    filter: brightness(0.9);
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Botones */
+.new-actions{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.btn-primary{
+  background: var(--color-principal);
+  color: var(--color-blanco);
+  padding: 14px 18px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .2s ease, filter .2s ease, background-color .2s ease;
+  box-shadow: 0 16px 30px rgba(31, 42, 68, 0.18);
+}
+
+.btn-primary:hover{
+  background: var(--color-secundario);
+  transform: translateY(-1px);
+}
+
+.btn-secondary{
+  display: inline-block;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--color-principal);
+  text-decoration: none;
+  font-weight: 900;
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.btn-secondary:hover{
+  transform: translateY(-1px);
+  filter: brightness(0.98);
+}
+
+.new-note{
+  margin-top: 18px;
+  color: var(--muted);
+  text-align: center;
+}
+button {
+  font-family: inherit;
+}
+
+
+/* botones (cancelar y crear) */
+.formulario button {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.formulario button:hover {
+    background-color: var(--color-secundario);
+}
+
+/* FORMULARIO*/
+.formulario {
+    background-color: var(--color-blanco);
+    width: 350px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/*----*/
+.formulario label {
+    font-weight: bold;
+}
+
+/*----*/
+.formulario input,
+.formulario select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+}
+
+.formulario {
+    margin-bottom: 80px;
+}
+
+.new-page{
+  max-width: 1200px;
+  margin: 0 auto 80px;
+  padding: 0 20px;
+}
+
+.new-card{
+  background: var(--color-blanco);
+  border-radius: 30px;
+  box-shadow: 0 25px 55px rgba(0,0,0,0.14);
+  border: 1px solid var(--border);
+  padding: 35px;
+}
+
+.new-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 22px;
+  margin-top: 10px;
+}
+
+.field{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label{
+  font-weight: 800;
+  color: var(--color-principal);
+}
+
+.req{
+  color: var(--color-delete);
+  font-weight: 900;
+}
+
+.hint{
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.2rem;
+}
+
+.new-form input,
+.new-form select{
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #fbfcff;
+  font-size: 1rem;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .12s ease;
+}
+
+.new-form input:focus,
+.new-form select:focus{
+  outline: none;
+  border-color: var(--color-update);
+  box-shadow: 0 0 0 5px rgba(108, 139, 216, 0.18);
+  transform: translateY(-1px);
+}
+
+/* Validación */
+.new-form input:invalid,
+.new-form select:invalid{
+  border-color: rgba(214, 58, 124, 0.35);
+}
+
+.new-form input:invalid:focus,
+.new-form select:invalid:focus{
+  border-color: var(--color-delete);
+  box-shadow: 0 0 0 5px rgba(214, 58, 124, 0.15);
+}
+
+/* Radios bonitos */
+.radio-row{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.radio-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--color-principal);
+  transition: transform .15s ease, filter .2s ease, border-color .2s ease;
+}
+
+.radio-pill:hover{
+  transform: translateY(-1px);
+  filter: brightness(0.99);
+}
+
+.radio-pill input{
+  accent-color: var(--color-secundario);
+}
+
+
+/* ------------ FORMULARIOS ---------------*/
+/*----------  FORMULARIO  ---------- */
+.formulario {
+    background-color: var(--color-blanco);
+    width: 350px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulario label {
+    font-weight: bold;
+}
+
+.formulario input,
+.formulario select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+}
+
+/* botones (cancelar y crear) */
+.formulario button {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.formulario button:hover {
+    background-color: var(--color-secundario);
+}
+
+.formulario {
+    margin-bottom: 80px;
+}
+
+.new-page{
+  max-width: 1200px;
+  margin: 0 auto 80px;
+  padding: 0 20px;
+}
+
+.new-card{
+  background: var(--color-blanco);
+  border-radius: 30px;
+  box-shadow: 0 25px 55px rgba(0,0,0,0.14);
+  border: 1px solid var(--border);
+  padding: 35px;
+}
+
+.new-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 22px;
+  margin-top: 10px;
+}
+
+.field{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label{
+  font-weight: 800;
+  color: var(--color-principal);
+}
+
+.req{
+  color: var(--color-delete);
+  font-weight: 900;
+}
+
+.hint{
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.2rem;
+}
+
+.new-form input,
+.new-form select{
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #fbfcff;
+  font-size: 1rem;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .12s ease;
+}
+
+.new-form input:focus,
+.new-form select:focus{
+  outline: none;
+  border-color: var(--color-update);
+  box-shadow: 0 0 0 5px rgba(108, 139, 216, 0.18);
+  transform: translateY(-1px);
+}
+
+/* Validación */
+.new-form input:invalid,
+.new-form select:invalid{
+  border-color: rgba(214, 58, 124, 0.35);
+}
+
+.new-form input:invalid:focus,
+.new-form select:invalid:focus{
+  border-color: var(--color-delete);
+  box-shadow: 0 0 0 5px rgba(214, 58, 124, 0.15);
+}
+
+/* Radios bonitos */
+.radio-row{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.radio-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--color-principal);
+  transition: transform .15s ease, filter .2s ease, border-color .2s ease;
+}
+
+.radio-pill:hover{
+  transform: translateY(-1px);
+  filter: brightness(0.99);
+}
+
+.radio-pill input{
+  accent-color: var(--color-secundario);
+}
+
+/* Botones */
+.new-actions{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.btn-primary{
+  background: var(--color-principal);
+  color: var(--color-blanco);
+  padding: 14px 18px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .2s ease, filter .2s ease, background-color .2s ease;
+  box-shadow: 0 16px 30px rgba(31, 42, 68, 0.18);
+}
+
+.btn-primary:hover{
+  background: var(--color-secundario);
+  transform: translateY(-1px);
+}
+
+.btn-secondary{
+  display: inline-block;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--color-principal);
+  text-decoration: none;
+  font-weight: 900;
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.btn-secondary:hover{
+  transform: translateY(-1px);
+  filter: brightness(0.98);
+}
+
+.new-note{
+  margin-top: 18px;
+  color: var(--muted);
+  text-align: center;
+}
+
+
+/* Layout general info + imagen */
+.curso-show-layout{
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 22px;
+  margin-top: 18px;
+  align-items: start;
+}
+
+/* Grid de datos */
+.curso-info-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.curso-label{
+  margin: 0;
+  font-weight: 800;
+}
+
+.curso-value{
+  margin: 6px 0 0;
+}
+
+/* Imagen bonita */
+.curso-media{
+  position: relative;
+}
+
+.curso-img-small{
+  width: 250px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.06);
+  border: 1px solid rgba(0,0,0,.05);
+}
+
+.curso-img-placeholder{
+  width: 140px;
+  height: 90px;
+  border-radius: 8px;
+  border: 1px dashed rgba(0,0,0,.25);
+  background: rgba(0,0,0,.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: rgba(0,0,0,.55);
+  margin-top: 6px;
+}
+
+.curso-img-box{
+  margin-top: 10px;
+}

@@ -1,0 +1,52 @@
+{% extends 'layout.html' %}
+
+{% block title %}Nuevo Usuario{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/cursos.css"></link>
+{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1 class="page-title">Crear Usuario</h1>
+  <h2>Añade un nuevo usuario al sistema</h2>
+</header>
+
+<div class="new-page">
+  <section class="new-card">
+
+    <form class="new-form" action="/usuarios" method="post">
+
+      <div class="new-grid">
+
+        <div class="field">
+          <label for="username">Username <span class="req">*</span></label>
+          <input type="text" id="username" name="username" placeholder="Ej: alejandra_23" required>
+          <small class="hint">Elige un nombre de usuario único y fácil de recordar.</small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="Ej: alejandra@upm.es" required>
+          <small class="hint">Se usará para comunicaciones y acceso a la cuenta.</small>
+        </div>
+
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="password">Password <span class="req">*</span></label>
+          <input type="password" id="password" name="password" placeholder="Introduce una contraseña" required>
+          <small class="hint">Recomendación: mínimo 8 caracteres, con letras y números.</small>
+        </div>
+
+      </div>
+
+      <div class="new-actions">
+        <a class="btn-secondary" href="/usuarios">Cancelar</a>
+        <button class="btn-primary" type="submit">Crear usuario</button>
+      </div>
+
+      <p class="new-note">Los campos marcados con <span class="req">*</span> son obligatorios.</p>
+
+    </form>
+  </section>
+</div>
+{% endblock %}

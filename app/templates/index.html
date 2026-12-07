@@ -1,0 +1,182 @@
+{% extends 'layout.html' %}
+
+{% block title %}SkillUp{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/home.css"></link>
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-box">
+	<div class="hero-content">
+		<h1 class="hero-title">SKILLUP</h1>
+		<div class="hero-text">
+			<h2>Cursos Online</h2>
+			<p>Aprende nuevas habilidades desde casa</p>
+		</div>
+	</div>
+</section>
+
+<h2 class="titulo-categorias">Categorías</h2>
+<section class="galeria-flex">
+
+	<div class="img-box">
+		<img src="{{ url_for('static', filename='img/programacion.jpg.optimal.jpg') }}" alt="Programación">
+		<span class="overlay-text">Tecnología</span>
+	</div>
+
+	<div class="img-box">
+		<img src="{{ url_for('static', filename='img/edición.jpg') }}" alt="Edición">
+		<span class="overlay-text">Comunicación Digital</span>
+	</div>
+
+	<div class="img-box">
+		<img src="{{ url_for('static', filename='img/idiomas.jpg') }}" alt="Idiomas">
+		<span class="overlay-text">Idiomas</span>
+	</div>
+
+	<div class="img-box">
+		<img src="{{ url_for('static', filename='img/innovacion.png') }}" alt="negocios">
+		<span class="overlay-text">Negocios y Finanzas</span>
+	</div>
+
+	<div class="img-box">
+		<img src="{{ url_for('static', filename='img/cocina.jpg') }}" alt="cocina">
+		<span class="overlay-text">Cocina</span>
+	</div>
+
+	<div class="img-box">
+		<img src="{{ url_for('static', filename='img/bienestar.jpg') }}" alt="bienestar">
+		<span class="overlay-text">Bienestar y Crecimiento</span>
+	</div>
+
+	<div class="img-box">
+		<img src="{{ url_for('static', filename='img/fotografia.jpg') }}" alt="Fotografía">
+		<span class="overlay-text">Fotografía</span>
+	</div>
+
+	<div class="img-box">
+		<img src="{{ url_for('static', filename='img/manualidades.avif') }}" alt="manualidades">
+		<span class="overlay-text">Manualidades Artesanales</span>
+	</div>
+
+</section>
+
+<section class="populares">
+	<h2>Cursos más populares</h2>
+
+	<div class="populares-grid">
+
+		<article class="curso-card flip-card">
+			<div class="flip-inner">
+				<div class="flip-front">
+					<img src="{{ url_for('static', filename='img/inversion.webp') }}" alt="Curso inversion">
+					<h3>Dinero Inteligente</h3>
+					<p>Inversión para Principiantes</p>
+					<span class="popular-categoria">Negocios y Finanzas</span>
+				</div>
+
+				<div class="flip-back">
+					<h3>Inversión para Principiantes</h3>
+					<p>Duración: 15 horas</p>
+					<p>Precio: 30 €</p>
+					<p>Certificado incluido</p>
+					<p class="estrellas">★★★★☆</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="curso-card flip-card">
+			<div class="flip-inner">
+				<div class="flip-front">
+					<img src="{{ url_for('static', filename='img/curso_foto.png') }}" alt="Curso Fotografía">
+					<h3>Luz de Bolsillo</h3>
+					<p>Fotografía Pro con Móvil</p>
+					<span class="popular-categoria">Fotografía</span>
+				</div>
+
+				<div class="flip-back">
+					<h3>Fotografía Pro con Móvil</h3>
+					<p>Duración: 10 horas</p>
+					<p>Precio: 25 €</p>
+					<p>No hay certificado incluido</p>
+					<p class="estrellas">★★★★★</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="curso-card flip-card">
+			<div class="flip-inner">
+				<div class="flip-front">
+					<img src="{{ url_for('static', filename='img/curso_edicion.jpg') }}" alt="Curso Edición">
+					<h3>Top Creator</h3>
+					<p>Edición de Vídeo para Redes Sociales</p>
+					<span class="popular-categoria">Comunicación Digital</span>
+				</div>
+
+				<div class="flip-back">
+					<h3>Edición de Vídeo para Redes Sociales</h3>
+					<p>Duración: 15 horas</p>
+					<p>Precio: 30 €</p>
+					<p>Certificado incluido</p>
+					<p class="estrellas">★★★★★</p>
+				</div>
+			</div>
+		</article>
+
+		<article class="curso-card flip-card">
+			<div class="flip-inner">
+				<div class="flip-front">
+					<img src="{{ url_for('static', filename='img/curso_ingles.jpg') }}" alt="Curso Inglés">
+					<h3>Inglés Sin Filtro</h3>
+					<p>Habla natural, sin sonar como un libro de texto</p>
+					<span class="popular-categoria">Idiomas</span>
+				</div>
+
+				<div class="flip-back">
+					<h3>Habla natural, sin sonar como un libro de texto</h3>
+					<p>Duración: 25 horas</p>
+					<p>Precio: 35 €</p>
+					<p>Certificado incluido</p>
+					<p class="estrellas">★★★★☆</p>
+				</div>
+			</div>
+		</article>
+
+	</div>
+</section>
+
+<section class="como-funciona">
+	<h2>¿Cómo funciona?</h2>
+
+	<div class="pasos">
+
+		<div class="pasos-caja">
+			<div class="pasos-numero">1</div>
+			<h3>Explora</h3>
+			<p>Descubre nuestras categorías y encuentra el curso ideal para ti</p>
+		</div>
+
+		<div class="pasos-caja">
+			<div class="pasos-numero">2</div>
+			<h3>Elige</h3>
+			<p>Selecciona el curso que mejor se adapte a tus objetivos</p>
+		</div>
+
+		<div class="pasos-caja">
+			<div class="pasos-numero">3</div>
+			<h3>Inscríbete</h3>
+			<p>Accede fácilmente y comienza cuando quieras</p>
+		</div>
+
+		<div class="pasos-caja">
+			<div class="pasos-numero">4</div>
+			<h3>Aprende</h3>
+			<p>Avanza a tu ritmo y desarrolla nuevas habilidades</p>
+		</div>
+
+	</div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends 'layout.html' %}
+
+{% block title %}Lista de Cursos{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/cursos.css"></link>
+{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1 class="page-title">Listado de Cursos</h1>
+  <h2>Gestiona los cursos disponibles, actualiza la información o crea nuevos recursos</h2>
+</header>
+
+<a class="btn-new" href="{{ url_for('cursos.new') }}">Nuevo curso</a>
+
+<form class="new-card new-form filters" method="get" action="{{ url_for('cursos.list') }}">
+  <div class="filters-row">
+
+    <div class="field">
+      <label for="q">Nombre</label>
+      <input id="q" type="text" name="q" placeholder="Buscar..." value="{{ q or '' }}">
+    </div>
+
+    <div class="field">
+      <label for="categoria">Categoría</label>
+      <select id="categoria" name="categoria">
+        <option value="">Todas</option>
+        {% for c in categorias %}
+          <option value="{{ c }}" {% if categoria == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="nivel">Nivel</label>
+      <select id="nivel" name="nivel">
+        <option value="">Todos</option>
+        {% for n in niveles %}
+          <option value="{{ n }}" {% if nivel == n %}selected{% endif %}>{{ n }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="orden_precio">Precio</label>
+      <select id="orden_precio" name="orden_precio">
+        <option value="">Sin ordenar</option>
+        <option value="asc" {% if orden_precio == "asc" %}selected{% endif %}>
+          Precio ascendente
+        </option>
+        <option value="desc" {% if orden_precio == "desc" %}selected{% endif %}>
+          Precio descendente
+        </option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Duración (h)</label>
+      <div class="range-inline">
+        <input type="number" name="dur_min" min="0" placeholder="Mín." value="{{ dur_min or '' }}">
+        <span class="range-sep">—</span>
+        <input type="number" name="dur_max" min="0" placeholder="Máx." value="{{ dur_max or '' }}">
+      </div>
+    </div>
+
+    <div class="filters-actions">
+      <a class="btn-secondary" href="{{ url_for('cursos.list') }}">Limpiar</a>
+      <button class="btn-primary" type="submit">Filtrar</button>
+    </div>
+
+  </div>
+</form>
+
+<table>
+  <tr>
+    <th>Nombre</th>
+	<th>Imagen</th>
+    <th>Categoría</th>
+    <th>Nivel</th>
+    <th>Duración (h)</th>
+    <th>Precio (€)</th>
+    <th>Acciones</th>
+  </tr>
+
+  {% for c in cursos %}
+  <tr>
+    <td>{{ c.nombre }}</td>
+	
+	<td>
+		{% if c.imagen %}
+			<img src="{{ url_for('assets', filename='thumbnails/' ~ c.imagen) }}" alt="thumbnail" style="width:80px;height:80px;object-fit:cover;border-radius:8px;">
+		{% endif %}
+	</td>
+
+    <td>{{ c.categoria }}</td>
+
+    <td>
+      <span class="nivel
+        {% if c.nivel == 'Basico' %}nivel-basico
+        {% elif c.nivel == 'Intermedio' %}nivel-intermedio
+        {% else %}nivel-avanzado{% endif %}">
+        {{ c.nivel }}
+      </span>
+    </td>
+
+    <td>{{ c.duracion }}</td>
+    <td>{{ c.precio }}</td>
+
+    <td class="actions">
+      <a class="btn-ver" href="{{ url_for('cursos.show', curso_id=c.id) }}">Ver</a>
+      <a class="btn-update" href="{{ url_for('cursos.edit', curso_id=c.id) }}">Editar</a>
+
+      <form method="POST" action="{{ url_for('cursos.delete', curso_id=c.id) }}" style="display:inline;"
+            onsubmit="return confirm('¿Seguro que quieres borrar el curso?');">
+			<input type="hidden" name="_method" value="DELETE">
+        	<button class="btn-delete" type="submit">Borrar</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

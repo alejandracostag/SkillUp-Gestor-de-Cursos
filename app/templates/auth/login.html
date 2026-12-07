@@ -1,0 +1,49 @@
+{% extends 'layout.html' %}
+{% block title %}Login{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/cursos.css">
+{% endblock %}
+
+{% block content %}
+
+<main class="new-page">
+
+  <header class="page-header">
+    <h1 class="page-title">Iniciar Sesión</h1>
+    <h2>Accede a tu cuenta</h2>
+  </header>
+
+  <section class="new-card">
+    <form class="new-form" action="{{ url_for('auth.login') }}" method="POST">
+
+      <div class="new-grid">
+
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="Ej: alejandra@email.com" required>
+          <small class="hint">Introduce el email con el que te registraste.</small>
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña <span class="req">*</span></label>
+          <input type="password" id="password" name="password" placeholder="Tu contraseña" required>
+          <small class="hint">Debe coincidir con la contraseña de tu cuenta.</small>
+        </div>
+
+      </div>
+
+      <div class="new-actions">
+        <button class="btn-primary" type="submit">Iniciar</button>
+      </div>
+
+      <p class="new-note">
+        ¿No tienes cuenta? <a href="{{ url_for('auth.register_view') }}" class="nav-auth">Regístrate</a>
+      </p>
+
+    </form>
+  </section>
+
+</main>
+
+{% endblock %}

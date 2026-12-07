@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{% block title %}Profesores{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="/stylesheets/profesores.css"></link>
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1 class="page-title">Nuestro Profesorado</h1>
+  <h2>Conoce al equipo que hace posible el aprendizaje</h2>
+</section>
+
+<section class="profesores-section">
+{% for p in datos_profesores %}
+  <div class="profesor-bloque">
+
+    {% if loop.index is odd %}
+      <div class="profesor-img">
+        <img src="{{ url_for('static', filename='img/' ~ p.imagen) }}" alt="{{ p.nombre }}">
+      </div>
+      <div class="profesor-info">
+        <h2>{{ p.nombre }}</h2>
+        <p><strong>Estudios:</strong> {{ p.estudios }}</p>
+        <p><strong>Especialidad:</strong> {{ p.especialidad }}</p>
+        <p><strong>Cursos:</strong> {{ p.cursos }}</p>
+        <span class="prof-badge">{{ p.experiencia }} años experiencia</span>
+      </div>
+    {% else %}
+      <div class="profesor-info">
+        <h2>{{ p.nombre }}</h2>
+        <p><strong>Estudios:</strong> {{ p.estudios }}</p>
+        <p><strong>Especialidad:</strong> {{ p.especialidad }}</p>
+        <p><strong>Cursos:</strong> {{ p.cursos }}</p>
+        <span class="prof-badge">{{ p.experiencia }} años experiencia</span>
+      </div>
+      <div class="profesor-img">
+        <img src="{{ url_for('static', filename='img/' ~ p.imagen) }}" alt="{{ p.nombre }}">
+      </div>
+    {% endif %}
+
+  </div>
+{% endfor %}
+{% endblock %}
